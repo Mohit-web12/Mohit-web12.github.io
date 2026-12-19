@@ -156,19 +156,26 @@ WHERE t.settlement_date IS NOT NULL   -- our settled trades
       <p>Then I moved the stages onto Kafka. Kafka delivers at least once, so the same event can arrive twice. The projector writes a <code>(consumer, event_id)</code> row in the same transaction as its update, so a redelivered event hits the primary key and is skipped. It also rebuilds the trade from its whole log instead of applying the message, so events that arrive out of order still land in the right state.</p>
       <p>Last came the cloud. I wrote Kubernetes manifests, ran them on a local kind cluster, then used Terraform to stand up EKS, MSK and RDS on AWS. I ran the full demo there, saved the evidence, and tore everything down the same session. It cost about a dollar. Left running, it would have been around $240 a month.</p>
 
+      <figure class="figure" data-reveal="figure">
+        <div class="well">
+          <img src="../img/eks-terminal.webp" srcset="../img/eks-terminal-640.webp 640w, ../img/eks-terminal.webp 1146w" sizes="(max-width: 720px) calc(100vw - 32px), 680px" width="1146" height="822" loading="lazy" decoding="async" alt="Terminal output from the AWS deploy. kubectl lists the frontend, gateway and worker pods as Running on EKS, and the worker log shows it consuming the trade.lifecycle topic from managed Kafka.">
+        </div>
+        <figcaption><span class="fig-no">FIG. 02</span>The engine running on AWS EKS, with its worker reading trade events from managed Kafka. Account details are blanked out.</figcaption>
+      </figure>
+
       <h2 data-reveal="heading"><span class="h-mask">What I found</span></h2>
       <p>The real test was a broker. I placed three orders in an Alpaca paper trading account on a Saturday and booked them in the engine at Friday's closing prices, which is what you'd write down when you place an order. They filled at Monday's open. The engine flagged all three as price breaks and nothing else.</p>
 
       <figure class="figure chart" data-reveal="figure">
         <img src="../img/charts/te-live-breaks.webp" width="1246" height="494" loading="lazy" decoding="async" alt="Bar chart of broker fill minus booked price per share. NVDA buy: booked 225.16, filled 226.73, plus 1.57. AAPL sell: booked 305.94, filled 307.27, plus 1.33. VOO buy: booked 713.59, filled 713.50, minus 0.09.">
-        <figcaption><span class="fig-no">FIG. 02</span>The three live breaks. Each one is ordinary slippage between Friday's close and Monday's open, found without editing either side.</figcaption>
+        <figcaption><span class="fig-no">FIG. 03</span>The three live breaks. Each one is ordinary slippage between Friday's close and Monday's open, found without editing either side.</figcaption>
       </figure>
 
       <figure class="figure" data-reveal="figure">
         <div class="well">
           <img src="../img/te-dashboard.webp" srcset="../img/te-dashboard-700.webp 700w, ../img/te-dashboard.webp 1400w" sizes="(max-width: 720px) calc(100vw - 32px), 680px" width="1400" height="1215" loading="lazy" decoding="async" alt="The engine's dashboard after the live run: 3 trades on the book, all settled, 3 open price mismatch breaks, and a positions table with live prices for NVDA and VOO.">
         </div>
-        <figcaption><span class="fig-no">FIG. 03</span>The dashboard after that run. Three trades settled, three open breaks.</figcaption>
+        <figcaption><span class="fig-no">FIG. 04</span>The dashboard after that run. Three trades settled, three open breaks.</figcaption>
       </figure>
 
       <p>The test suite has 67 tests. Pure logic like the state machine and break classification runs without a database. Service and API tests run against real Postgres in CI. One Kafka round trip test skips itself there because CI has no broker, so CI runs 66.</p>
@@ -184,13 +191,13 @@ WHERE t.settlement_date IS NOT NULL   -- our settled trades
       <h2 data-reveal="heading"><span class="h-mask">Links</span></h2>
       <div class="next-links">
         <a class="btn btn-dark" href="https://github.com/Mohit-web12/trade-lifecycle-engine">Read the code</a>
-        <a class="btn" href="spendgauge.html">Next: SpendGauge</a>
+        <a class="btn" href="agentic-workflow.html">Next: Agentic financial workflow</a>
       </div>
     </div>
 
     <nav class="pager" aria-label="More write ups" data-reveal>
       <a href="../#work">← All work</a>
-      <a href="spendgauge.html">SpendGauge →</a>
+      <a href="agentic-workflow.html">Agentic financial workflow →</a>
     </nav>
   </main>
 

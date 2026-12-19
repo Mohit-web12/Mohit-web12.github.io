@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Agentic financial workflow · Mohit Chander</title>
-  <meta name="description" content="In progress: a five stage pipeline on AWS where Llama 3.1 on Bedrock sorts bank transactions, Python checks every answer, and pandas does all the math.">
+  <meta name="description" content="A five stage pipeline where Llama 3.1 8B on Amazon Bedrock categorizes a month of bank transactions, summarizes it and reviews its own work, while Python does every calculation and checks every reply.">
   <link rel="canonical" href="https://mohit-web12.github.io/work/agentic-workflow.html">
   <meta name="theme-color" content="#F4F0E6">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Agentic financial workflow">
-  <meta property="og:description" content="A five stage pipeline where an LLM sorts bank transactions and pandas does the math. In progress.">
+  <meta property="og:description" content="Llama 3.1 8B categorizes a month of bank transactions. Python does the math and checks every reply.">
   <meta property="og:url" content="https://mohit-web12.github.io/work/agentic-workflow.html">
   <meta property="og:image" content="https://mohit-web12.github.io/img/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -41,175 +41,106 @@
   </header>
 
   <main id="main" class="writeup wrap">
-    <a class="crumb" href="../#data">← Data and statistics</a>
+    <a class="crumb" href="../#work">← Selected work</a>
 
     <header class="writeup-head" data-reveal-children>
-      <span class="kicker">Data and statistics / Python, AWS</span>
+      <span class="kicker">02 / LLM pipeline</span>
       <h1>Agentic financial workflow</h1>
     </header>
 
     <table class="summary-table">
       <tbody data-reveal-children>
-        <tr><th scope="row">Status</th><td><span class="tag"><span class="pulse" aria-hidden="true"></span>in progress</span> The design is done. The build is next.</td></tr>
-        <tr><th scope="row">Tools</th><td>Python (boto3, pandas, jsonschema), Amazon Bedrock, S3, IAM, CloudWatch</td></tr>
-        <tr><th scope="row">Model</th><td>Meta Llama 3.1 8B Instruct, through the Converse API</td></tr>
+        <tr><th scope="row">Status</th><td>Finished. Solo project, every role from AWS setup to the write up.</td></tr>
+        <tr><th scope="row">Model</th><td>Meta Llama 3.1 8B Instruct on Amazon Bedrock, temperature 0</td></tr>
+        <tr><th scope="row">Tools</th><td>Python (standard library for the pipeline, matplotlib for charts)</td></tr>
+        <tr><th scope="row">Data</th><td><span class="num-inline" data-count>45</span> transactions, one made up month of a student's checking account</td></tr>
       </tbody>
     </table>
 
     <div class="prose" data-reveal-children>
       <h2 data-reveal="heading"><span class="h-mask">The question</span></h2>
-      <p>Can a language model handle the fuzzy part of personal finance, deciding what each transaction is, while plain code handles everything that has to be exact? I'm building a small pipeline on AWS to find out. I'm doing all of it myself: the prompts, the data schema and validation, the AWS setup, the KPIs, and the write up.</p>
+      <p>Can a small language model handle the fuzzy part of personal finance, deciding what each transaction is, while plain code handles everything that has to be exact? And when the model reviews its own work, does it catch its own mistakes?</p>
 
-      <h2 data-reveal="heading"><span class="h-mask">What I've done so far</span></h2>
-      <p>Phase one is the design. A Python script reads a CSV of transactions from S3 and runs five stages in order. Only three of them call the model.</p>
+      <h2 data-reveal="heading"><span class="h-mask">What I did</span></h2>
+      <p><strong>Split the work between the model and Python.</strong> Llama is good at reading "Uber Eats" and deciding it's food, and it writes readable prose. It isn't reliable at adding up 40 dollar amounts, and it will quietly reformat a field if you let it. So the model only ever returns two things: a category for each row, and text. Parsing, schema checks and every number happen in Python, and a script checks every reply before the next stage reads it.</p>
 
       <figure class="figure wide" data-reveal="figure">
-        <div class="diagram-scroll" role="region" aria-label="Architecture diagram, scrolls sideways on small screens" tabindex="0">
-          <svg viewBox="0 0 760 486" role="img" aria-labelledby="dg-title dg-desc" xmlns="http://www.w3.org/2000/svg">
-            <title id="dg-title">Agentic financial workflow architecture on AWS</title>
-            <desc id="dg-desc">A Python orchestrator reads transactions.csv from an S3 bucket and runs five stages: Plan, Act, a validation check that retries Act when the JSON is invalid, Observe, Summarize and Reflect. Act, Summarize and Reflect call Llama 3.1 8B on Amazon Bedrock. Observe computes KPIs in pandas without the model. All outputs are written back to S3. An IAM role grants S3 and Bedrock access, and CloudWatch keeps the run logs.</desc>
-            <defs>
-              <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M0,0 L10,5 L0,10 z" fill="#14352B"/>
-              </marker>
-            </defs>
-
-            <rect class="dg-frame" x="8" y="8" width="744" height="428" rx="2"/>
-            <text class="dg-note" x="22" y="28">AWS · us-east-1</text>
-
-            <!-- S3 -->
-            <rect class="dg-box" x="24" y="48" width="176" height="316" rx="2"/>
-            <text class="dg-title" x="36" y="74">Amazon S3</text>
-            <text class="dg-note" x="36" y="92">project bucket</text>
-            <rect class="dg-sub" x="36" y="104" width="152" height="78" rx="2"/>
-            <text class="dg-mono-b" x="46" y="125">data/</text>
-            <text class="dg-mono" x="46" y="145">transactions.csv</text>
-            <text class="dg-note" x="46" y="166">date, merchant, amount</text>
-            <rect class="dg-sub" x="36" y="198" width="152" height="152" rx="2"/>
-            <text class="dg-mono-b" x="46" y="219">outputs/</text>
-            <text class="dg-mono" x="46" y="242">plan.json</text>
-            <text class="dg-mono" x="46" y="263">categorized.json</text>
-            <text class="dg-mono" x="46" y="284">kpis.json</text>
-            <text class="dg-mono" x="46" y="305">summary.txt</text>
-            <text class="dg-mono" x="46" y="326">reflection.txt</text>
-
-            <!-- Orchestrator -->
-            <rect class="dg-box" x="236" y="48" width="300" height="316" rx="2"/>
-            <text class="dg-title" x="248" y="74">Python orchestrator</text>
-            <text class="dg-note" x="248" y="92">main.py · boto3, pandas, jsonschema</text>
-
-            <rect class="dg-box" x="262" y="104" width="230" height="34" rx="2"/>
-            <text class="dg-note" x="272" y="125">1</text><text class="dg-mono-b" x="286" y="125">Plan</text>
-            <text class="dg-text" x="362" y="125">load CSV, write plan</text>
-
-            <rect class="dg-llm" x="262" y="146" width="230" height="34" rx="2"/>
-            <text class="dg-note" x="272" y="167">2</text><text class="dg-mono-b" x="286" y="167">Act</text>
-            <text class="dg-llm-text" x="362" y="167">model sorts each row</text>
-
-            <rect class="dg-check" x="262" y="188" width="230" height="34" rx="2"/>
-            <text class="dg-mono-b" x="286" y="209">Validate</text>
-            <text class="dg-text" x="362" y="209">check JSON, else retry</text>
-            <path class="dg-line" d="M262,205 H248 V163 H258" marker-end="url(#ah)"/>
-
-            <rect class="dg-box" x="262" y="230" width="230" height="34" rx="2"/>
-            <text class="dg-note" x="272" y="251">3</text><text class="dg-mono-b" x="286" y="251">Observe</text>
-            <text class="dg-text" x="362" y="251">KPIs in pandas only</text>
-
-            <rect class="dg-llm" x="262" y="272" width="230" height="34" rx="2"/>
-            <text class="dg-note" x="272" y="293">4</text><text class="dg-mono-b" x="286" y="293">Summarize</text>
-            <text class="dg-llm-text" x="362" y="293">model writes summary</text>
-
-            <rect class="dg-llm" x="262" y="314" width="230" height="34" rx="2"/>
-            <text class="dg-note" x="272" y="335">5</text><text class="dg-mono-b" x="286" y="335">Reflect</text>
-            <text class="dg-llm-text" x="362" y="335">model lists limits</text>
-
-            <!-- Bedrock -->
-            <rect class="dg-box" x="572" y="48" width="168" height="316" rx="2"/>
-            <text class="dg-title" x="584" y="74">Amazon Bedrock</text>
-            <rect class="dg-sub" x="584" y="104" width="144" height="78" rx="2"/>
-            <text class="dg-note" x="594" y="125">model</text>
-            <text class="dg-mono-b" x="594" y="145">Llama 3.1 8B</text>
-            <text class="dg-text" x="594" y="166">Instruct, Converse API</text>
-            <rect class="dg-sub" x="584" y="198" width="144" height="152" rx="2"/>
-            <text class="dg-note" x="594" y="219">prompts</text>
-            <text class="dg-mono" x="594" y="242">categorize</text>
-            <text class="dg-mono" x="594" y="263">summarize</text>
-            <text class="dg-mono" x="594" y="284">reflect</text>
-            <text class="dg-note" x="594" y="310">temperature 0</text>
-            <text class="dg-note" x="594" y="331">JSON only output</text>
-
-            <!-- Data flow -->
-            <path class="dg-line" d="M188,143 C220,143 226,121 258,121" marker-end="url(#ah)"/>
-            <text class="dg-note" x="202" y="160">read</text>
-            <path class="dg-line" d="M262,289 H236 M236,289 C214,289 214,274 192,274" marker-end="url(#ah)"/>
-            <text class="dg-note" x="200" y="304">write</text>
-
-            <path class="dg-line" d="M496,163 H568" marker-start="url(#ah)" marker-end="url(#ah)"/>
-            <path class="dg-line" d="M496,289 H568" marker-start="url(#ah)" marker-end="url(#ah)"/>
-            <path class="dg-line" d="M496,331 H568" marker-start="url(#ah)" marker-end="url(#ah)"/>
-
-            <!-- Permissions and logs -->
-            <rect class="dg-box" x="236" y="384" width="170" height="40" rx="2"/>
-            <text class="dg-mono-b" x="248" y="401">IAM role</text>
-            <text class="dg-note" x="248" y="416">S3 and Bedrock only</text>
-            <rect class="dg-box" x="420" y="384" width="116" height="40" rx="2"/>
-            <text class="dg-mono-b" x="432" y="401">CloudWatch</text>
-            <text class="dg-note" x="432" y="416">run logs</text>
-            <path class="dg-dash" d="M320,384 V364"/>
-            <path class="dg-dash" d="M478,384 V364"/>
-
-            <!-- Legend -->
-            <rect class="dg-llm" x="24" y="456" width="14" height="14" rx="2"/>
-            <text class="dg-note" x="46" y="467">calls the model</text>
-            <rect class="dg-box" x="176" y="456" width="14" height="14" rx="2"/>
-            <text class="dg-note" x="198" y="467">plain Python</text>
-            <rect class="dg-check" x="316" y="456" width="14" height="14" rx="2"/>
-            <text class="dg-note" x="338" y="467">validation</text>
-            <path class="dg-dash" d="M444,463 H470"/>
-            <text class="dg-note" x="478" y="467">permissions and logs</text>
-          </svg>
+        <div class="well wide-scroll" role="region" aria-label="Architecture diagram, scrolls sideways on small screens" tabindex="0">
+          <img src="../img/afw-architecture.webp" srcset="../img/afw-architecture-800.webp 800w, ../img/afw-architecture.webp 1600w" sizes="(max-width: 960px) calc(100vw - 32px), 900px" width="1600" height="707" loading="lazy" decoding="async" alt="Diagram titled Agentic Financial Workflow: what runs where. Five stages in a row: Plan, Act, Observe, Summarize, Reflect. Act, Summarize and Reflect run on Amazon Bedrock with Llama 3.1 8B; Plan and Observe run in Python. Under each stage is the Python check that runs after it: json parse, validate_categorized.py, compute_kpis.py, check_summary.py and check_reflection.py.">
         </div>
-        <figcaption><span class="fig-no">FIG. 01</span>The phase one architecture, redrawn from my original diagram.</figcaption>
+        <figcaption><span class="fig-no">FIG. 01</span>The five stages. Orange runs on Bedrock, green runs in Python, and the bottom row is the check after each stage.</figcaption>
       </figure>
 
-      <ul>
-        <li><strong>The model never does math.</strong> Observe computes total spend, total income, the top three merchants and the average expense in pandas, so those numbers come out exact.</li>
-        <li><strong>Every answer gets checked.</strong> Act has to return JSON that matches a schema and puts each transaction in one of five categories: Shopping, Dining, Utilities, Income or Other. If it doesn't, the script asks again.</li>
-        <li><strong>Cheap and predictable.</strong> I picked Llama 3.1 8B because it costs less per token, and run it at temperature 0 with JSON only output.</li>
-        <li><strong>Least privilege.</strong> One IAM role can invoke the model and read and write objects in the project bucket, nothing else. CloudWatch keeps the run logs.</li>
-      </ul>
+      <p><strong>Built a dataset with traps in it.</strong> The CSV has only a date, a merchant and a signed amount, the same as a real bank export, so the model has to decide from the merchant name alone. I planted rows that are easy to get wrong: Uber (a ride) next to Uber Eats (food), a $21.49 Amazon refund and a $35.68 Zelle from a roommate that are positive but aren't income, subscriptions that no category fits cleanly, and names like Dunkin' and Joe's Pizza whose apostrophes a model might "fix" while copying.</p>
+
+      <p><strong>Tested the validator before the model ever ran.</strong> The validator takes only the category from the model and copies date, merchant and amount from the CSV, so a rewritten field can't reach the output. I fed it six broken replies I wrote by hand.</p>
 
       <div class="table-wrap">
         <table class="ruled-table">
-          <caption>What each stage writes</caption>
-          <thead><tr><th scope="col">File</th><th scope="col">Contents</th></tr></thead>
+          <caption>Simulated failures and what the validator did</caption>
+          <thead><tr><th scope="col">Broken reply</th><th scope="col">Validator</th></tr></thead>
           <tbody>
-            <tr><th scope="row"><code>plan.json</code></th><td>The ordered list of steps</td></tr>
-            <tr><th scope="row"><code>categorized.json</code></th><td>Each transaction with its date, merchant, amount and category</td></tr>
-            <tr><th scope="row"><code>kpis.json</code></th><td>Total spend, total income, top merchants, average expense</td></tr>
-            <tr><th scope="row"><code>summary.txt</code></th><td>A plain language summary of the KPIs</td></tr>
-            <tr><th scope="row"><code>reflection.txt</code></th><td>Errors, limits, and what could be better</td></tr>
+            <tr><th scope="row">JSON in a code fence, with "Here is the JSON:" in front</th><td>Stripped the extra text and kept going</td></tr>
+            <tr><th scope="row">The apostrophe in Joe's Pizza came back curly</th><td>Logged it, wrote the CSV's spelling</td></tr>
+            <tr><th scope="row">Reply cut off partway through</th><td>Stopped: JSON won't parse</td></tr>
+            <tr><th scope="row">3 rows missing</th><td>Stopped: 42 rows returned, 45 expected</td></tr>
+            <tr><th scope="row">A made up category, "Groceries"</th><td>Stopped: not one of the five</td></tr>
+            <tr><th scope="row">Amount sent as the string "-13.85"</th><td>Stopped: amount isn't a number</td></tr>
           </tbody>
         </table>
       </div>
 
+      <p><strong>Ran it on Bedrock.</strong> Each stage reads one file and writes the next, so <code>run_workflow.py</code> runs every local step and stops at the next model call that doesn't have a saved reply yet. The real reply came back in the wrong shape, 45 separate one row objects instead of one, so I taught the validator to merge that one case in order and log it. Any other unexpected shape still fails.</p>
+
+      <figure class="figure wide" data-reveal="figure">
+        <div class="well">
+          <img src="../img/afw-terminal.webp" width="1600" height="1378" loading="lazy" decoding="async" alt="Terminal output of run_workflow.py. The categorization check reports 45 rows returned, 45 expected, no schema problems and no fields changed. All four KPI checks and all four summary checks pass. The reflection check passes on sections and length, then fails twice: the model cited an ATM withdrawal on 2026-11-17 when it was on 2026-11-24, and it missed 2026-11-16 Apple.com/Bill, labeled Utilities where the rules say Other.">
+        </div>
+        <figcaption><span class="fig-no">FIG. 02</span><code>run_workflow.py</code> replaying the saved Bedrock replies, trimmed to the check results. Every check passes until the model reviews itself.</figcaption>
+      </figure>
+
+      <h2 data-reveal="heading"><span class="h-mask">What I found</span></h2>
+      <p><strong>Categorizing worked.</strong> 45 rows went in and 45 came out, with every date, merchant and amount copied exactly, apostrophes included. The traps held: Uber went to Other and Uber Eats to Dining, and neither the refund nor the Zelle was counted as income. 44 of 45 labels follow the prompt's rules. The miss was Apple.com/Bill, $2.99, labeled Utilities when the rules put app subscriptions under Other.</p>
+
+      <p><strong>The numbers are exact because the model never touched them.</strong> Python computed the KPIs, then recomputed each one straight from the CSV. All four matched: $2,006.08 spent across 40 rows, $2,529.24 of income from two paychecks and one deposit, and Hudson Ridge Apartments, ShopRite and Target as the top merchants.</p>
+
+      <figure class="figure chart" data-reveal="figure">
+        <img src="../img/charts/afw-money-out.webp" width="1413" height="777" loading="lazy" decoding="async" alt="Step chart of money out so far across November 2026, ending at $2,006.08. It starts near $925 on November 1 because of rent, then climbs in small steps. Dashed lines mark paychecks on November 6 and 20 and a deposit on November 14.">
+        <figcaption><span class="fig-no">FIG. 03</span>Money out across the month. Rent on November 1 is 46.1% of all spending.</figcaption>
+      </figure>
+
+      <p>That chart is also why I don't trust the average. One $925.00 rent payment makes the mean expense $50.15, but the median is $17.90. The KPI definitions were mine to choose, so I wrote down each choice: gross or net of refunds, top merchant by dollars or by count, mean or median.</p>
+
+      <figure class="figure chart" data-reveal="figure">
+        <img src="../img/charts/afw-categories.webp" width="1424" height="662" loading="lazy" decoding="async" alt="Bar chart of money out by category, using the categories from Llama 3.1 8B. Other $1,109.63, Shopping $566.76, Utilities $184.34, Dining $145.35.">
+        <figcaption><span class="fig-no">FIG. 04</span>Money out by the model's categories. Other is large because rent, transit and subscriptions all belong there by the rules.</figcaption>
+      </figure>
+
+      <p><strong>The summary passed every check, and still needed a human.</strong> I handed the model every figure already computed and told it to copy, not calculate. Its 67 word summary passed all four checks: length, every dollar figure, both percentages, and the merchant names. Two wording problems got through anyway: "spendings", and a "surplus of $523.16" that leaves out the $57.17 of credits.</p>
+
+      <p><strong>The self review was the weakest stage.</strong> It got the format right and most of the substance wrong. It flagged rent, the ATM withdrawal and Netflix as questionable when the rules name all three under Other, gave the ATM withdrawal the wrong date, and walked past Apple.com/Bill, the one real mislabel. Its findings followed the examples I'd written into the prompt almost item for item. My Python check caught both of its mistakes.</p>
+
+      <h2 data-reveal="heading"><span class="h-mask">What changed from the plan</span></h2>
+      <p>The first design used S3, a boto3 orchestrator and CloudWatch. I dropped them for the final run. The Bedrock playground uses the console sign in, so no access keys sit on my laptop, and saving the exact prompt and raw reply for every call gives the audit trail CloudWatch was going to provide. For 45 rows, S3 added nothing a local folder doesn't.</p>
+
       <h2 data-reveal="heading"><span class="h-mask">What I'd do next</span></h2>
       <ul>
-        <li>Write the orchestrator and run it end to end on a small CSV.</li>
-        <li>Label a sample of transactions by hand and measure how often the model agrees with me.</li>
-        <li>Track tokens and cost per run.</li>
-        <li>Compare it against the merchant rules in SpendGauge, which are free and instant, to see whether the model is worth it.</li>
+        <li>Check each label against the rules in Python, and give the model only the rows that broke a rule to explain.</li>
+        <li>Take the example list out of the review prompt, so the model reasons from the evidence instead of echoing it.</li>
+        <li>Match merchants that never change category in Python first, so only the ambiguous rows go to the model.</li>
+        <li>Report the median next to the mean, and add a credits figure so refunds stop sitting outside both totals.</li>
+        <li>Rerun with raw bank descriptors like <code>SQ *JOES PIZZA</code> and count how many rows land in Other.</li>
       </ul>
 
       <h2 data-reveal="heading"><span class="h-mask">Links</span></h2>
       <div class="next-links">
-        <a class="btn" href="teacher-budget.html">Next: First year teacher budget</a>
+        <a class="btn" href="spendgauge.html">Next: SpendGauge</a>
       </div>
     </div>
 
     <nav class="pager" aria-label="More write ups" data-reveal>
-      <a href="missing-data.html">← Regression with missing data</a>
-      <a href="teacher-budget.html">First year teacher budget →</a>
+      <a href="trade-engine.html">← Trade engine</a>
+      <a href="spendgauge.html">SpendGauge →</a>
     </nav>
   </main>
 

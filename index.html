@@ -64,7 +64,7 @@
     <section class="section wrap" id="work" aria-labelledby="work-title">
       <div class="section-head" data-reveal="heading">
         <h2 id="work-title"><span class="h-mask">Selected work</span></h2>
-        <span class="count">02 entries</span>
+        <span class="count">03 entries</span>
       </div>
 
       <article class="flagship" aria-labelledby="te-title">
@@ -95,9 +95,9 @@
         <div class="flagship-media">
           <figure data-reveal="figure" data-parallax>
             <div class="well">
-              <img src="img/eks-terminal.webp" srcset="img/eks-terminal-640.webp 640w, img/eks-terminal.webp 1146w" sizes="(max-width: 860px) calc(100vw - 32px), 580px" width="1146" height="822" alt="Terminal output from the AWS deploy. kubectl lists the frontend, gateway and worker pods as Running on EKS, and the worker log shows it consuming the trade.lifecycle topic from managed Kafka.">
+              <img src="img/te-dashboard.webp" srcset="img/te-dashboard-700.webp 700w, img/te-dashboard.webp 1400w" sizes="(max-width: 860px) calc(100vw - 32px), 580px" width="1400" height="1215" alt="The engine's dashboard after the live run: 3 trades on the book, all settled, 3 open price mismatch breaks, and a positions table with live prices for NVDA and VOO.">
             </div>
-            <figcaption><span class="fig-no">FIG. 01</span>The engine running on AWS EKS, with its worker reading trade events from managed Kafka. Account details are blanked out.</figcaption>
+            <figcaption><span class="fig-no">FIG. 01</span>The engine's dashboard after the live run against real broker fills. Three trades settled, three open price breaks.</figcaption>
           </figure>
 
           <div class="modules">
@@ -112,6 +112,38 @@
         </div>
       </article>
 
+      <article class="feature-wide" aria-labelledby="afw-title">
+        <div class="fw-head">
+          <div class="fw-text" data-reveal-children>
+            <span class="kicker">02 / LLM pipeline</span>
+            <h3 class="entry-title" id="afw-title">Agentic financial workflow</h3>
+            <p>Llama 3.1 8B on Amazon Bedrock sorts a month of bank transactions into five categories, writes a summary, then reviews its own work. Python does every calculation and checks every reply before the next stage reads it.</p>
+            <p>The model got 44 of 45 labels right. Its own review missed the one it got wrong, and my Python check caught it.</p>
+          </div>
+          <div class="fw-side">
+            <table class="ledger">
+              <caption>Key numbers</caption>
+              <tbody data-reveal-children>
+                <tr><th scope="row">Stages, 3 of them calling the model</th><td><span data-count>5</span></td></tr>
+                <tr><th scope="row">Rows returned intact, out of 45</th><td><span data-count>45</span></td></tr>
+                <tr><th scope="row">Broken replies the validator was tested on</th><td><span data-count>6</span></td></tr>
+                <tr><th scope="row">KPI and summary checks passed, out of 8</th><td><span data-count>8</span></td></tr>
+              </tbody>
+            </table>
+            <p class="stack" data-reveal>Python · Amazon Bedrock · Llama 3.1 8B · JSON schema checks · matplotlib</p>
+            <ul class="linkrow" data-reveal>
+              <li><a href="work/agentic-workflow.html">Write up</a></li>
+            </ul>
+          </div>
+        </div>
+        <figure class="fw-media" data-reveal="figure">
+          <div class="well wide-scroll" role="region" aria-label="Architecture diagram, scrolls sideways on small screens" tabindex="0">
+            <img src="img/afw-architecture.webp" srcset="img/afw-architecture-800.webp 800w, img/afw-architecture.webp 1600w" sizes="(max-width: 1180px) calc(100vw - 32px), 1100px" width="1600" height="707" loading="lazy" decoding="async" alt="Diagram titled Agentic Financial Workflow: what runs where. Five stages in a row: Plan, Act, Observe, Summarize, Reflect. Act, Summarize and Reflect run on Amazon Bedrock with Llama 3.1 8B; Plan and Observe run in Python. Under each stage is the Python check that runs after it: json parse, validate_categorized.py, compute_kpis.py, check_summary.py and check_reflection.py.">
+          </div>
+          <figcaption><span class="fig-no">FIG. 02</span>The five stages, and the Python check that runs after each one.</figcaption>
+        </figure>
+      </article>
+
       <article class="secondary" aria-labelledby="sg-title">
         <figure class="sg-media" data-reveal="figure" data-parallax>
           <div class="well">
@@ -120,13 +152,13 @@
             </video>
           </div>
           <div class="demo-controls">
-            <figcaption id="sg-cap"><span class="fig-no">FIG. 02</span>Logging in, importing a bank CSV twice (the second time every row is skipped as a duplicate), then the gauges updating.</figcaption>
+            <figcaption id="sg-cap"><span class="fig-no">FIG. 03</span>Logging in, importing a bank CSV twice (the second time every row is skipped as a duplicate), then the gauges updating.</figcaption>
             <button class="demo-toggle" type="button" hidden>Play demo</button>
           </div>
         </figure>
 
         <div class="sg-text" data-reveal-children>
-          <span class="kicker">02 / Deployed app</span>
+          <span class="kicker">03 / Deployed app</span>
           <h3 class="entry-title" id="sg-title">SpendGauge</h3>
           <p>A personal finance dashboard that runs on Render. Upload a bank CSV and it sorts each transaction into a category, refuses any row it has already seen, and redraws the month's gauges.</p>
           <p class="statline"><span data-count>20</span> endpoints · <span data-count>63</span> tests · <span data-count>95</span>% core coverage</p>
@@ -144,7 +176,7 @@
       <div class="wrap">
         <div class="section-head" data-reveal="heading">
           <h2 id="data-title"><span class="h-mask">Data and statistics</span></h2>
-          <span class="count">05 entries</span>
+          <span class="count">04 entries</span>
         </div>
 
         <div class="table-scroll" role="region" aria-labelledby="data-title" tabindex="0">
@@ -180,13 +212,6 @@
                 <td class="method">MICE multiple imputation (m = 5), lack of fit F test</td>
                 <td class="num"><span class="res"><span class="res-base">R² <span data-count>0.85</span></span></span></td>
                 <td class="open"><a href="work/missing-data.html">Read<span class="visually-hidden"> the missing data write up</span></a></td>
-              </tr>
-              <tr>
-                <td class="tools">Python, AWS</td>
-                <td class="project"><strong>Agentic financial workflow</strong><span>A five stage pipeline where an LLM sorts bank transactions and pandas does the math.</span></td>
-                <td class="method">Llama 3.1 on Bedrock, S3, JSON schema checks with retry</td>
-                <td class="num"><span class="tag"><span class="pulse" aria-hidden="true"></span>in progress</span></td>
-                <td class="open"><a href="work/agentic-workflow.html">Read<span class="visually-hidden"> the agentic workflow write up</span></a></td>
               </tr>
               <tr>
                 <td class="tools">Excel</td>
