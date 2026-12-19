@@ -575,6 +575,23 @@ figcaption, .caption {
 .modules li.is-key .mod-name,
 .modules li.is-key .mod-job { color: var(--blush-text); }
 
+/* Wide featured entry: text and numbers side by side, a full width figure under them. */
+.feature-wide {
+  margin-top: 96px;
+  padding-top: 40px;
+  border-top: var(--rule-light);
+}
+.fw-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 32px 56px;
+  align-items: start;
+}
+.fw-text p { max-width: 36em; }
+.fw-side .ledger { margin-top: 6px; }
+.feature-wide .entry-title { font-size: clamp(28px, 3vw, 34px); margin-bottom: 14px; }
+.fw-media { margin-top: 36px; }
+
 /* Second entry */
 .secondary {
   display: grid;
@@ -905,6 +922,8 @@ figcaption, .caption {
   padding: 12px 0;
 }
 .diagram-scroll svg { width: 100%; min-width: 660px; height: auto; }
+.wide-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.wide-scroll img { min-width: 760px; }
 .dg-frame { fill: none; stroke: rgba(20, 53, 43, 0.3); stroke-width: 1; }
 .dg-box { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
 .dg-sub { fill: var(--paper-deep); stroke: rgba(20, 53, 43, 0.4); stroke-width: 1; }
@@ -1021,6 +1040,8 @@ pre code { font-size: inherit; }
   .flagship { grid-template-columns: minmax(0, 1fr); }
   .secondary { margin-top: 72px; }
   .secondary .sg-media, .secondary .sg-text { grid-column: 1 / -1; }
+  .feature-wide { margin-top: 72px; }
+  .fw-head { grid-template-columns: minmax(0, 1fr); }
   .also { grid-template-columns: minmax(0, 1fr); }
   .section { padding-bottom: 72px; }
   .band { padding: 56px 0 64px; margin-bottom: 72px; }
