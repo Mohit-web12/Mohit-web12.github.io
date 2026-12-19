@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureSafer website prototype · Mohit Chander</title>
+  <meta name="description" content="A five page website prototype for a New York insurance agency: a three question coverage finder, a booking calendar, a service area map, and an English and Spanish toggle, in plain HTML, CSS and JavaScript.">
+  <link rel="canonical" href="https://mohit-web12.github.io/work/securesafer.html">
+  <meta name="theme-color" content="#F4F0E6">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SecureSafer website prototype">
+  <meta property="og:description" content="A website prototype for a New York insurance agency, with a three question coverage finder and a booking calendar.">
+  <meta property="og:url" content="https://mohit-web12.github.io/work/securesafer.html">
+  <meta property="og:image" content="https://mohit-web12.github.io/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script>(function(d){var m=window.matchMedia;if(!(m&&m("(prefers-reduced-motion: reduce)").matches)){d.className+=" reveal-on"+("onpagereveal" in window?"":" pt-fade");setTimeout(function(){if(!window.siteReady)d.classList.remove("reveal-on")},3000)}})(document.documentElement)</script>
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../">mohit chander</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../#work">Work</a></li>
+          <li><a href="../#data">Data and stats</a></li>
+          <li><a href="../resume.pdf">Resume</a></li>
+          <li><a href="https://www.linkedin.com/in/mohit-chander/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="writeup wrap">
+    <a class="crumb" href="../#data">← Data and statistics</a>
+
+    <header class="writeup-head" data-reveal-children>
+      <span class="kicker">Also built / HTML, CSS, JavaScript</span>
+      <h1>SecureSafer website prototype</h1>
+    </header>
+
+    <table class="summary-table">
+      <tbody data-reveal-children>
+        <tr><th scope="row">Status</th><td>Class prototype, live on Netlify</td></tr>
+        <tr><th scope="row">Tools</th><td>HTML, CSS, vanilla JavaScript, hand drawn SVG</td></tr>
+        <tr><th scope="row">Pages</th><td><span class="num-inline" data-count>5</span>: home, Medicare, coverage finder, booking, and service area</td></tr>
+      </tbody>
+    </table>
+
+    <div class="prose" data-reveal-children>
+      <h2 data-reveal="heading"><span class="h-mask">The question</span></h2>
+      <p>SecureSafer is a New York insurance agency that helps people with Medicare, home care, OPWDD and ABA services, and small business coverage, at no cost to them. Many of the people who call are older, or caring for a parent or child, and some would rather speak Spanish. How do you build a site that gets them to the right advisor quickly, without making them fill out a long intake form?</p>
+
+      <figure class="figure wide" data-reveal="figure">
+        <img src="../img/securesafer-home.webp" width="1400" height="900" loading="lazy" decoding="async" alt="The SecureSafer homepage. A navy headline reads Insurance help at no cost to you, with orange buttons for Find my coverage and Book a free consultation. A card on the right shows plan document lines with one highlighted in orange: you can switch plans until Dec 7.">
+        <figcaption><span class="fig-no">FIG. 01</span>The homepage. The card on the right shows the promise: pages of plan documents cut down to the one line that matters.</figcaption>
+      </figure>
+
+      <h2 data-reveal="heading"><span class="h-mask">What I did</span></h2>
+      <p><strong>A coverage finder instead of a form.</strong> Three questions: who needs coverage, what it's about, and how soon. Each has four choices, a progress bar, and a back button. The result page builds its sentence from the answers and says what the advisor will do before the call.</p>
+      <p><strong>A booking page with a real calendar.</strong> It's written in JavaScript from scratch. Open days get a dot, Sundays and 24 and 25 December are closed, Saturdays have shorter hours, and the summary panel updates as you pick a service, a day, a time and a language.</p>
+      <p><strong>A service area map drawn in SVG.</strong> The eight boroughs and counties the agency covers, laid out as a schematic rather than a map image, so it stays sharp and light at any size.</p>
+      <p><strong>Small touches that matter for this audience.</strong> The phone number on every page, a skip link, a mobile menu, and an opening animation and scroll effects that switch off for people who ask for reduced motion. The header has an English and Spanish switch, which in this prototype only marks the choice.</p>
+
+      <figure class="figure wide" data-reveal="figure">
+        <img src="../img/securesafer-finder.webp" width="1400" height="900" loading="lazy" decoding="async" alt="Step 1 of 3 of the coverage finder. The question Who needs coverage? has four choices: Myself, My parent, My child, and My employees. Myself is selected. Below are Cancel and Continue buttons, and cards titled Why we ask and Rather just talk to someone?">
+        <figcaption><span class="fig-no">FIG. 02</span>Step one of the coverage finder. Nothing is submitted until the end.</figcaption>
+      </figure>
+
+      <h2 data-reveal="heading"><span class="h-mask">What I'd do next</span></h2>
+      <ul>
+        <li>Translate the pages so the Spanish switch actually works.</li>
+        <li>Connect the coverage finder and booking form to a backend, so a booking reaches an advisor.</li>
+      </ul>
+
+      <h2 data-reveal="heading"><span class="h-mask">Links</span></h2>
+      <div class="next-links">
+        <a class="btn btn-dark" href="https://mchander.netlify.app/">Visit the site</a>
+        <a class="btn" href="../#data">Back to data and statistics</a>
+      </div>
+    </div>
+
+    <nav class="pager" aria-label="More write ups" data-reveal>
+      <a href="card-shop.html">← Card Shop After Dark</a>
+      <a href="trade-engine.html">Trade engine →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap" data-reveal-children>
+      <a href="mailto:mohitchander005@gmail.com">mohitchander005@gmail.com</a>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/mohit-chander/">LinkedIn</a></li>
+      </ul>
+      <small>Mohit Chander, 2026. Hand written HTML and CSS.</small>
+    </div>
+  </footer>
+</body>
+</html>
